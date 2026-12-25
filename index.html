@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#46318b">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MAE CHAEM CARE</title>
+<style>
+:root{--purple:#46318b;--purple2:#6c55b5;--ink:#202033;--muted:#77778b;--bg:#f5f4fa;--white:#fff;--line:#e9e6f1;--red:#c83d52;--green:#23865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+header{background:linear-gradient(135deg,var(--purple),var(--purple2));color:white;padding:24px 20px 28px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:20px;font-weight:800;letter-spacing:.5px}.sub{font-size:12px;opacity:.85;margin-top:4px}
+.pill{font-size:11px;border:1px solid #ffffff66;border-radius:20px;padding:6px 10px}
+main{max-width:760px;margin:auto;padding:16px 15px 40px}.welcome{font-size:14px;color:#fff;margin-top:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-8px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 5px 18px #30205d0a}
+.metric-label{font-size:12px;color:var(--muted)}.metric{font-size:28px;font-weight:750;margin:8px 0 2px}.unit{font-size:12px;color:var(--muted)}.muted{color:var(--muted);font-size:12px}
+.section{font-weight:750;margin:22px 2px 10px}.status{display:flex;align-items:center;gap:10px}.dot{width:10px;height:10px;background:#d39a32;border-radius:50%}
+.btn{border:0;border-radius:13px;padding:13px 15px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:var(--purple);color:white}.soft{background:#f0edfa;color:var(--purple)}.danger{background:var(--red);color:white;width:100%;padding:17px;font-size:16px}
+.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.wide{width:100%}
+nav{display:flex;gap:8px;margin:18px 0 12px;overflow:auto}nav button{white-space:nowrap;background:white;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:9px 14px}nav button.active{background:var(--purple);color:white;border-color:var(--purple)}
+.panel{display:none}.panel.active{display:block}.notice{background:#fff7e8;border:1px solid #f2dfb5;padding:12px;border-radius:12px;color:#775a20;font-size:12px;line-height:1.55}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;background:white}
+.item{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.item:last-child{border:0}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#f0edfa;color:var(--purple)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 5px}
+@media(min-width:600px){main{padding-top:22px}.grid{gap:16px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">MAE CHAEM CARE</div><div class="sub">SMART CARE • ระบบดูแลผู้สูงอายุ</div></div><span class="pill">ต้นแบบทดลอง</span></div>
+ <div class="welcome">สวัสดีครับ · ระบบติดตามและแจ้งเตือนเพื่อการดูแล</div>
+</header>
+<main>
+ <nav>
+  <button class="active" data-tab="home">ภาพรวม</button><button data-tab="alerts">การแจ้งเตือน</button><button data-tab="history">ประวัติเหตุการณ์</button><button data-tab="settings">ตั้งค่า</button>
+ </nav>
+ <section id="home" class="panel active">
+  <div class="card status"><span class="dot"></span><div><b>ยังไม่ได้เชื่อมต่อนาฬิกา</b><div class="muted">ข้อมูลด้านล่างเป็นข้อมูลตัวอย่าง</div></div></div>
+  <div class="grid">
+   <div class="card"><div class="metric-label">อัตราการเต้นของหัวใจ</div><div class="metric" id="pulse">--</div><div class="unit">ครั้งต่อนาที</div></div>
+   <div class="card"><div class="metric-label">ออกซิเจนในเลือด (SpO₂)</div><div class="metric" id="spo2">--</div><div class="unit">เปอร์เซ็นต์</div></div>
+   <div class="card"><div class="metric-label">สถานะการหกล้ม</div><div class="metric" id="fall">ไม่พบเหตุการณ์</div><div class="unit">รอข้อมูลจากอุปกรณ์</div></div>
+   <div class="card"><div class="metric-label">สถานะระบบ</div><div class="metric" style="font-size:19px">DEMO</div><div class="unit">โหมดสาธิต</div></div>
+  </div>
+  <div class="section">ปุ่มขอความช่วยเหลือ</div>
+  <div class="card"><p class="muted">ปุ่มนี้ใช้สร้างเหตุการณ์ตัวอย่างในแอปเท่านั้น ยังไม่ได้ส่งข้อความหรือโทรหาผู้ดูแลจริง</p><button class="btn danger" id="sos">ขอความช่วยเหลือ (SOS)</button></div>
+  <div class="section">ทดสอบการแจ้งเตือน</div>
+  <div class="card"><div class="row"><button class="btn soft" id="testFall">จำลองตรวจพบการหกล้ม</button><button class="btn soft" id="testVitals">แสดงค่าตัวอย่าง</button></div></div>
+ </section>
+ <section id="alerts" class="panel">
+  <div class="section">การแจ้งเตือนล่าสุด</div><div class="card" id="alertList"><div class="muted">ยังไม่มีการแจ้งเตือน</div></div>
+ </section>
+ <section id="history" class="panel">
+  <div class="section">ประวัติเหตุการณ์</div><div class="card" id="historyList"><div class="muted">ยังไม่มีข้อมูล</div></div>
+ </section>
+ <section id="settings" class="panel">
+  <div class="section">ข้อมูลผู้ใช้งาน</div><div class="card">
+   <label for="elder">ชื่อผู้สวมใส่</label><input id="elder" placeholder="เช่น คุณยายสม" />
+   <label for="caregiver">ชื่อผู้ดูแล</label><input id="caregiver" placeholder="ชื่อผู้ดูแล" />
+   <label for="phone">เบอร์โทรผู้ดูแล (บันทึกไว้ในเครื่องนี้)</label><input id="phone" inputmode="tel" placeholder="08x-xxx-xxxx" />
+   <button class="btn primary wide" id="save">บันทึกข้อมูล</button><p class="muted">ข้อมูลจะอยู่ในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น ยังไม่ซิงก์ข้ามเครื่อง</p>
+  </div>
+  <div class="section">เกี่ยวกับต้นแบบ</div><div class="notice">รุ่นนี้เป็นส่วนติดต่อผู้ใช้สำหรับทดลอง ยังไม่เชื่อมต่อ ESP32, MPU6050 หรือ MAX30102 และยังไม่ส่งการแจ้งเตือนระยะไกล ค่าชีพจร/SpO₂ ต้องมาจากเซนเซอร์จริงจึงจะแสดงได้ ไม่ใช้ข้อมูลนี้เพื่อวินิจฉัยหรือทดแทนการดูแลทางการแพทย์</div>
+ </section>
+ <footer>MAE CHAEM CARE · Prototype v1.0<br>หากเกิดเหตุฉุกเฉินจริง ให้ติดต่อผู้ดูแลหรือหน่วยบริการฉุกเฉินโดยตรง</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let events=[];
+function stamp(){return new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}
+function addEvent(type,detail){
+ const e={type,detail,time:stamp()};events.unshift(e);
+ $('historyList').innerHTML=events.map(x=>`<div class="item"><b>${x.type}</b><div>${x.detail}</div><div class="muted">${x.time}</div></div>`).join('');
+ $('alertList').innerHTML=events.slice(0,5).map(x=>`<div class="item"><b>${x.type}</b><div>${x.detail}</div><div class="muted">${x.time}</div></div>`).join('');
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active');
+}));
+$('sos').onclick=()=>{addEvent('SOS · ขอความช่วยเหลือ','มีการกดปุ่ม SOS ในโหมดสาธิต');alert('บันทึกเหตุการณ์ SOS ในแอปแล้ว\\nระบบยังไม่ได้ส่งแจ้งเตือนไปยังผู้ดูแลจริง')};
+$('testFall').onclick=()=>{$('fall').textContent='ตรวจพบ (จำลอง)';addEvent('ตรวจพบการหกล้ม (จำลอง)','เป็นเหตุการณ์ทดสอบ ไม่ใช่ข้อมูลจากนาฬิกาจริง');alert('สร้างเหตุการณ์หกล้มตัวอย่างแล้ว')};
+$('testVitals').onclick=()=>{$('pulse').textContent='76';$('spo2').textContent='98%';addEvent('แสดงค่าตัวอย่าง','ชีพจร 76 ครั้ง/นาที · SpO₂ 98% (ข้อมูลจำลอง)')};
+$('save').onclick=()=>{localStorage.setItem('mcc-profile',JSON.stringify({elder:$('elder').value,caregiver:$('caregiver').value,phone:$('phone').value}));alert('บันทึกข้อมูลไว้ในอุปกรณ์นี้แล้ว')};
+try{const p=JSON.parse(localStorage.getItem('mcc-profile')||'{}');$('elder').value=p.elder||'';$('caregiver').value=p.caregiver||'';$('phone').value=p.phone||''}catch(e){}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "MAE CHAEM CARE",
+  "short_name": "MC CARE",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f4fa",
+  "theme_color": "#46318b",
+  "description": "ต้นแบบระบบดูแลและแจ้งเตือนผู้สูงอายุ"
+}
